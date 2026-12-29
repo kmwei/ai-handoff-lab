@@ -1,0 +1,16 @@
+{
+  "deny": [
+    {
+      "name": "浏览器只使用共享模块",
+      "from": "web/",
+      "to": "src/",
+      "except": ["src/analysis.mjs", "src/context.mjs", "src/rules.mjs","src/architecture.mjs","src/signals.mjs","src/endpoints.mjs","src/review.mjs","src/snapshot.mjs"],
+      "transitive": true
+    },
+    {
+      "name": "生产代码不能引用测试",
+      "from": "src/",
+      "to": "test/"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="session" content="{{ token }}">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EditProof · 剪映验收工作台</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/app.css">
+  <link rel="stylesheet" href="/region.css">
+  <script defer src="/report.js"></script>
+  <script defer src="/region.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<aside id="sidebar">
+  <div class="brand"><img src="/mark.svg" width="34" height="34" alt="">EditProof <small>本地版</small></div>
+  <button class="primary" data-do="new"><i data-icon="add"></i>新建验收</button>
+  <button class="shortcut" data-do="trial"><i data-icon="film"></i>剪映复测向导<i data-icon="next"></i></button>
+  <div class="split"></div>
+  <div class="between recent">验收记录 <button data-do="refresh" title="刷新记录"><i data-icon="refresh"></i></button></div>
+  <label class="find"><i data-icon="search"></i><input id="search" type="search" placeholder="搜索记录" aria-label="搜索记录"></label>
+  <div id="runs"></div>
+  <div class="bottom">
+    <button data-do="audit"><i data-icon="check"></i>核验证据包</button>
+    <button data-do="help"><i data-icon="help"></i>使用说明</button>
+    <button data-do="stop" id="stop" hidden><i data-icon="power"></i>停止本地服务</button>
+  </div>
+</aside>
+<div class="shade" data-do="menu"></div>
+<main>
+  <header class="between">
+    <div class="row"><button id="hamburger" aria-label="记录与复测" data-do="menu"><i data-icon="menu"></i></button><span class="pathlabel">剪映专业版</span><i data-icon="next"></i><b>验收报告</b></div>
+    <div class="row"><span class="online"><i></i>仅本机</span><button class="quiet" data-do="download" disabled id="download"><i data-icon="download"></i>导出证据包</button><button id="new-mobile" data-do="new" aria-label="新建验收" class="primary"><i data-icon="add"></i></button></div>
+  </header>
+  <div id="progress" hidden role="status"><span></span><progress value="0" max="100"></progress></div>
+  <article id="report" aria-live="polite"></article>
+</main>
+<dialog id="composer">
+  <div class="between title"><h2>新建验收</h2><button data-do="close" aria-label="关闭"><i data-icon="x"></i></button></div>
+  <nav id="mode"><button data-mode="pair" class="selected">成片对比</button><button data-mode="trial">原生复测</button><button data-mode="draft">草稿预检</button><button data-mode="self">检测器自检</button></nav>
+  <form id="request" method="post">
+    <div id="fields"></div>
+    <p class="error" role="alert"></p>
+    <div class="end"><button type="button" class="quiet" data-do="close">取消</button><button id="submit" class="primary" type="submit">开始验收</button></div>
+  </form>
+</dialog>
+<dialog id="info"></dialog>
+<div id="toast" role="status"></div>
+</body>
+</html>

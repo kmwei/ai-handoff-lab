@@ -1,0 +1,32 @@
+{
+  "name": "lattice-local",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-first JS/TS dependency atlas and change impact explorer",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "report": "node src/cli.mjs",
+    "test": "node --test",
+    "test:browser": "node scripts/browser-check.mjs",
+    "guard": "node src/cli.mjs . --fail-on-cycle --rules lattice.rules.json",
+    "mcp": "node src/mcp.mjs",
+    "check": "npm test && npm run guard && npm run test:browser"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "ignore": "7.0.5",
+    "isomorphic-git": "1.47.1",
+    "tree-sitter-wasms": "0.1.13",
+    "typescript": "5.9.3",
+    "web-tree-sitter": "0.25.10",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "playwright": "1.58.2",
+    "prettier": "3.8.1"
+  }
+}

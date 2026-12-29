@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>{{report.title}} · EditProof</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file: data:">
+<style>
+body{background:#f5f6f8;color:#21242b;max-width:1040px;margin:4% auto;padding:0 4%;font:15px/1.75 'Segoe UI','Microsoft Yahei',sans-serif}strong{font-size:20px}small{color:#63707b}section{padding:18px 24px;margin:20px 0;background:white;border:1px solid #d8dfe2;border-radius:16px;overflow-wrap:anywhere}h1,h2,p{margin:.4em 0}h2{font-size:20px}.pass{color:#108162}.warn,.unknown{color:#9b5c03}.fail{color:#c13629}img{max-width:100%;border-radius:10px}figure{margin:20px 0}details{margin:6px 0}article{border-top:1px solid #dde2e7;padding:12px 0;break-inside:avoid}code{font-size:12px}footer{font-size:13px;color:#56616b;padding:1em 0} @media print{body{background:white}figure{break-inside:avoid}}
+</style>
+<strong>EditProof</strong>　{{report.scope_name}}　<small>{{report.created}}</small>
+<h1>{{report.title}}</h1>
+<section><strong class="{{report.verdict.status}}">{{report.verdict.title}}</strong><p>{{report.verdict.detail}}</p>
+{% if report.plan %}<p>目标时段 {{report.plan.start}} – {{report.plan.end}} 秒　区域比例 {{report.plan.roi}}</p>{% endif %}
+{% if report.native %}<p>剪映 {{report.native.version}}　{{report.native.project}}　现场步骤来自操作员记录。</p>{% endif %}
+<p>仅「剪映实测」且现场证据和成片检测完整通过时，支持本次字幕可编辑性结论。不能外推其他工程或版本。</p></section>
+{% for name,legend in [('comparison.jpg','中间帧与局部差异'),('timeline.jpg','多个时间点的对照帧')] %}{% if name in report.assets %}<figure><img src="{{images.get(name,name)}}" alt="{{legend}}"><figcaption>{{legend}}</figcaption></figure>{% endif %}{% endfor %}
+{% if report.screens %}<section><h2>剪映现场</h2>
+{% for row in report.checks %}{% set step=row.id[7:] %}{% if row.id.startswith('native.') and step in report.screens and report.screens[step] in report.assets %}
+{% set image=report.screens[step] %}<figure><figcaption>{{row.label}}　{% if report.native.observations %}<small>{{report.native.observations.get(step,'')}}</small>{% endif %}</figcaption><img src="{{images.get(image,image)}}" alt="{{row.label}}"></figure>
+{% endif %}{% endfor %}</section>{% endif %}
+<section><h2>逐项结果</h2>{% for row in report.checks %}<article><b class="{{row.status}}">{{ {'pass':'通过','warn':'需复核','unknown':'未验证','fail':'异常'}[row.status] }}</b>　<b>{{row.label}}</b><p>{{row.message}}</p>
+{% if row.metrics %}<details><summary>测量记录</summary>{% for key,value in row.metrics.items() %}<div><code>{{key}}　{{value}}</code></div>{% endfor %}</details>{% endif %}</article>{% endfor %}</section>
+<section><h2>校验记录</h2>{% if report.hashes %}{% for name,h in report.hashes.items() %}<p>{{name}}　<code>{{h}}</code></p>{% endfor %}{% endif %}{% for name,h in report.assets.items() %}<p>{{name}}　<code>{{h}}</code></p>{% endfor %}</section>
+<footer>EditProof {{report.engine}}　{{report.id}}　静态报告，指纹用于核对文件一致性。证据含画面，分享前请确认授权。</footer></html>

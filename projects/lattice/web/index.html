@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="session" content="__SESSION__" />
+    <meta name="theme-color" content="#111416" />
+    <title>Lattice · 代码地图</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand"><img src="/mark.svg" width="30" height="30" alt="" />Lattice</div>
+      <i class="slash">/</i>
+      <button id="project" data-action="project" title="项目信息">
+        <i data-icon="folder"></i><b id="name">项目</b><i data-icon="down"></i>
+      </button>
+      <button id="search" data-action="search">
+        <i data-icon="search"></i><span>搜索文件或符号…</span><kbd>Ctrl K</kbd>
+      </button>
+      <div class="actions">
+        <button id="live" data-action="project"><i class="led"></i><span>连接中</span></button>
+        <button class="icon" data-action="refresh" title="重新索引"><i data-icon="refresh"></i></button>
+        <button class="icon" data-action="help" title="使用帮助"><i data-icon="help"></i></button>
+        <button data-action="export" class="primary">
+          <i data-icon="download"></i><span>导出</span>
+        </button>
+      </div>
+    </header>
+    <main>
+      <aside id="sidebar">
+        <nav id="side-tabs">
+          <button data-side="files" class="on">文件</button>
+          <button data-side="issues">诊断</button>
+          <button data-side="changes">变更</button>
+        </nav>
+        <div id="left"></div>
+        <div id="summary"></div>
+      </aside>
+      <section id="stage" aria-label="依赖图">
+        <div id="graph"></div>
+        <div class="chart-top">
+          <nav id="views">
+            <button data-view="map" class="on"><i data-icon="network"></i>依赖地图</button>
+            <button data-view="impact"><i data-icon="waves"></i>影响范围</button>
+            <button data-view="route"><i data-icon="route"></i>路径</button>
+          </nav>
+          <button class="icon floating" data-action="expand" title="切换专注模式 (F)">
+            <i data-icon="expand"></i>
+          </button>
+        </div>
+        <div id="notice"></div>
+        <div id="legend"></div>
+        <div class="zoom floating">
+          <button class="icon" data-action="minus" title="缩小"><i data-icon="minus"></i></button>
+          <button id="scale" data-action="reset" title="原始比例">100%</button>
+          <button class="icon" data-action="plus" title="放大"><i data-icon="plus"></i></button>
+          <button class="icon" data-action="fit" title="适应画布 (0)"><i data-icon="fit"></i></button>
+        </div>
+        <div id="loading"><img src="/mark.svg" alt="" width="38" /><span>正在建立索引…</span></div>
+      </section>
+      <aside id="inspector"></aside>
+      <div id="shade" data-action="close-panels"></div>
+    </main>
+    <footer>
+      <button data-action="sidebar"><i data-icon="panel"></i><span>项目</span></button>
+      <span id="foot"></span>
+      <span id="hint">滚轮缩放　·　拖动画布　·　双击节点查看源码</span>
+      <button data-action="inspector"><span>详情</span><i data-icon="rightpanel"></i></button>
+    </footer>
+    <dialog id="dialog"></dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>
