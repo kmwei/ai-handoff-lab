@@ -4,6 +4,7 @@ import { zipSync, unzipSync } from 'fflate'
 import { createHash } from 'node:crypto'
 import { strict as assert } from 'node:assert'
 const paths = [
+  'LICENSE',
   'README.md',
   'requirements-test.txt',
   'package.json',

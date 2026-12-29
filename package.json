@@ -1,0 +1,20 @@
+{
+  "name": "ai-handoff-lab",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test apps/*/test.mjs tests/*.test.mjs",
+    "build": "node tools/build.mjs",
+    "start": "node tools/serve.mjs",
+    "check": "npm run build && npm test && node --test tests/bundle.check.mjs",
+    "release": "npm run check && node tools/release.mjs"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.4",
+    "lucide": "^1.96.0",
+    "papaparse": "^5.7.2"
+  }
+}

@@ -5,6 +5,7 @@ import { workerPlugin } from './worker.mjs'
 const utf8 = (p) => readFile(p, 'utf8')
 await mkdir('dist', { recursive: true })
 const licenses = [
+  await utf8('LICENSE'),
   'saxes 6.0.0 / https://github.com/lddubeau/saxes/blob/v6.0.0/LICENSE\n' +
     (await utf8('docs/LICENSE-saxes.txt')),
 ]

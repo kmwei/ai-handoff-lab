@@ -22,14 +22,6 @@
 
 检测器额外使用合成中文字幕“今日特价 120”和“今日特价 980”验证，前后各有三帧正确命中，故意漏改的反例在三帧里都检出了原文。这组验证只涉及 OCR。
 
-## 复查随附实测样本
+## 开源版本的复查方式
 
-包含 `Example` 的发行包可直接打开 `Example/report.html`。也可以核对原始视频一致性，或在本机重新计算。安装依赖后，在项目根目录运行以下命令。
-
-```powershell
-$py = '.\.venv\Scripts\python.exe'
-& $py -m editproof audit Example/report.zip --videos Example/original.mp4 Example/edited.mp4
-& $py -m editproof verify Example/original.mp4 Example/edited.mp4 --manifest Example/native-evidence.json --roi 0.39 0.85 0.61 0.97 --title '剪映实测样本复算'
-```
-
-重新计算沿用已经发生的操作记录，不能代替在另一台机器上的现场测试。只包含样片、字幕、视频、观察记录和相关截图，不包含剪映程序、用户草稿或原生工程目录。
+公开源码包省略了现场视频、截图和原生工程。要验证自己的环境，请按[本地实测步骤](../README.md)生成新的校准材料，并在本机保存和复查报告。
