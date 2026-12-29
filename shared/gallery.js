@@ -22,7 +22,7 @@ function list() {
  <div class="row bottom"><small>${groups[app.group]}</small>${i('ArrowUpRight', 20)}</div></a>`
       )
       .join('') || '<div class="empty">没有匹配的项目。换一个词，或选择全部。</div>'
-  $('#filters').innerHTML = ['全部项目', ...groups]
+  $('#filters').innerHTML = ['全部', ...groups]
     .map((t, j) =>
       btn(
         'group',

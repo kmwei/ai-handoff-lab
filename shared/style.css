@@ -761,7 +761,7 @@ dialog p {
   }
   .choice {
     font-size: 13px;
-    padding: 7px 5px;
+    padding: 9px 4px;
   }
   .guide h2 {
     font-size: 20px;
@@ -777,6 +777,16 @@ dialog p {
   }
   .landing h1 {
     font-size: 39px;
+  }
+}
+@media (max-width: 368px) {
+  #filters {
+    gap: 2px;
+    justify-content: space-between;
+  }
+  .choice {
+    font-size: 12px;
+    padding-inline: 2px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
