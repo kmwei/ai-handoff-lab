@@ -1,0 +1,1138 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; script-src 'sha256-KU2bHO37VIx+ZZH8E/26dQXUymRucjb/+1jb5AtObGo='; style-src 'unsafe-inline'; img-src blob: data:; form-action 'none'; connect-src 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><link rel="canonical" href="https://kmwei.github.io/ai-handoff-lab/fold-line.html"><meta name="description" content="列出需要同时出现的承诺和限制，再让 AI 写多个短文案。模拟在不同字数被折叠时，读者能否看到完整条件。"><meta name="referrer" content="no-referrer"><meta property="og:title" content="折叠线 · Fold Line"><meta property="og:description" content="列出需要同时出现的承诺和限制，再让 AI 写多个短文案。模拟在不同字数被折叠时，读者能否看到完整条件。"><meta property="og:url" content="https://kmwei.github.io/ai-handoff-lab/fold-line.html"><meta property="og:type" content="website"><meta property="og:image" content="https://kmwei.github.io/ai-handoff-lab/time-weave.png"><meta name="twitter:card" content="summary_large_image"><title>折叠线 · Fold Line | AI Handoff Lab</title><style>:root {
+  font:
+    16px/1.6 'Segoe UI',
+    'PingFang SC',
+    'Microsoft YaHei UI',
+    'Noto Sans SC',
+    sans-serif;
+  color: #163f36;
+  background: #f6f7f1;
+  --muted: #536c65;
+  --line: #d8e2da;
+  --dark: #10483b;
+  --lime: #c9f47e;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+a,
+button {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  min-width: 0;
+}
+button {
+  background: none;
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  justify-content: center;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 600;
+  padding: 10px 15px;
+  border-radius: 10px;
+  transition: background 0.18s;
+  overflow-wrap: anywhere;
+}
+button:hover,
+a:hover {
+  color: #087457;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible,
+.sheet:focus-visible {
+  outline: 3px solid #12825b;
+  outline-offset: 3px;
+}
+svg {
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+.wrap {
+  width: min(1120px, 91%);
+  margin-inline: auto;
+}
+.row,
+.brand,
+.tools,
+.tools > *,
+.names,
+.intro,
+.search,
+.eyebrow,
+.back,
+.buttons,
+.flag {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.row {
+  justify-content: space-between;
+}
+header {
+  border-bottom: 1px solid var(--line);
+  background: #fffffbd9;
+}
+header .wrap {
+  min-height: 74px;
+}
+.brand {
+  gap: 0;
+  font-size: 21px;
+  letter-spacing: -0.65px;
+  font-weight: 750;
+}
+.brand span {
+  margin-left: 5px;
+  color: #56716a;
+  font-weight: 500;
+}
+.brand > svg {
+  margin-right: 11px;
+}
+.tools {
+  font-size: 14px;
+  gap: 26px;
+  font-weight: 600;
+}
+.tools > * {
+  gap: 6px;
+}
+.tools > span {
+  font-weight: 500;
+  color: var(--muted);
+}
+.plain {
+  padding: 6px 2px;
+  color: #31594e;
+}
+.plain:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.intro {
+  justify-content: space-between;
+  gap: 18px;
+}
+.landing .intro {
+  padding: 46px 15px 41px 0;
+}
+.drawing {
+  width: 27%;
+  max-width: 290px;
+}
+.eyebrow,
+.flag {
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  gap: 8px;
+  font-weight: 650;
+}
+.eyebrow i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #8abf39;
+  border: 1px solid #6c9c26;
+}
+h1 {
+  font-size: clamp(35px, 4vw, 50px);
+  line-height: 1.22;
+  letter-spacing: -1.8px;
+}
+.landing h1 {
+  margin: 13px 0 16px;
+}
+h1 span {
+  background: linear-gradient(transparent 66%, var(--lime) 66%, var(--lime) 91%, transparent 91%);
+}
+p {
+  color: var(--muted);
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.mobile {
+  display: none;
+}
+.toolbar {
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+  gap: 14px;
+}
+#filters {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.choice {
+  border-radius: 99px;
+  padding: 9px 17px;
+  color: #3c5c53;
+}
+.choice:hover,
+.soft {
+  background: #e9f2eb;
+}
+.choice.on,
+.secondary {
+  background: var(--dark);
+  color: white;
+}
+.search {
+  gap: 9px;
+  background: white;
+  border: 1px solid #ccd9cf;
+  border-radius: 99px;
+  padding: 8px 16px;
+  color: var(--muted);
+}
+.search input {
+  width: 174px;
+  border: 0;
+  background: none;
+  outline: none;
+  font-size: 14px;
+}
+.search:focus-within {
+  border-color: #188057;
+  box-shadow: 0 0 0 2px #c3e7d5;
+}
+#tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 19px;
+}
+.empty {
+  grid-column: 1/-1;
+  text-align: center;
+  padding: 90px 0;
+  color: var(--muted);
+}
+.tile,
+.box,
+dialog {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 19px;
+  box-shadow: 0 2px 2px #123d3303;
+}
+.tile {
+  padding: 23px 24px 19px;
+  display: flex;
+  flex-direction: column;
+  transition:
+    border-color 0.2s,
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.tile:hover {
+  border-color: #6f9687;
+  box-shadow: 0 8px 18px #19402d0a;
+  transform: translateY(-2px);
+}
+.mint {
+  --bg: #d4f2de;
+  --ink: #146649;
+}
+.blue {
+  --bg: #deebff;
+  --ink: #315f98;
+}
+.rose {
+  --bg: #fce2dc;
+  --ink: #9f483e;
+}
+.gold {
+  --bg: #ffefc6;
+  --ink: #945616;
+}
+.emblem {
+  background: var(--bg);
+  color: var(--ink);
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.tile > .row:first-child small {
+  align-self: start;
+  color: #72877c;
+  font:
+    13px/2 ui-monospace,
+    Consolas,
+    monospace;
+}
+.names {
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.names span {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 14px;
+}
+.tile .names {
+  margin: 18px 0 6px;
+}
+h2 {
+  font-size: 21px;
+  line-height: 1.4;
+  letter-spacing: -0.4px;
+}
+.tile p {
+  font-size: 15px;
+  margin-bottom: 22px;
+  flex: 1;
+}
+.bottom {
+  border-top: 1px solid #eaf0ea;
+  padding-top: 14px;
+}
+.tile:hover .bottom svg {
+  color: var(--ink);
+}
+footer {
+  border-top: 1px solid var(--line);
+  padding: 26px 0 36px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.landing,
+.app {
+  margin-bottom: 54px;
+}
+.back {
+  font-size: 14px;
+  gap: 6px;
+  margin: 24px 0;
+  width: fit-content;
+}
+.app-intro {
+  justify-content: flex-start;
+  margin-bottom: 28px;
+}
+.app-intro .emblem {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+}
+.app-intro .emblem svg {
+  width: 33px;
+  height: 33px;
+}
+.app-intro p {
+  margin-top: 8px;
+  font-size: 15px;
+}
+.app-intro h1 {
+  font-size: 34px;
+}
+.desk {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  align-items: start;
+  gap: 22px;
+}
+.box {
+  padding: 25px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.box .row {
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 17px;
+}
+.box h2 {
+  font-size: 20px;
+}
+.field,
+.toggle {
+  display: block;
+  margin: 18px 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+.field > span,
+.toggle > span {
+  display: block;
+  margin-bottom: 6px;
+}
+.field small,
+.toggle small {
+  display: block;
+  font-weight: 400;
+  margin-top: 6px;
+  line-height: 1.6;
+}
+input:not([type='checkbox'], [type='search']),
+textarea,
+select {
+  border: 1px solid #cfded4;
+  background: #fbfdfb;
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  line-height: 1.6;
+  font-size: 15px;
+  font-weight: 400;
+}
+textarea {
+  resize: vertical;
+  max-height: 60vh;
+  min-height: 80px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+textarea[readonly] {
+  background: #f5f8f4;
+  font-size: 14px;
+}
+input[type='checkbox'] {
+  accent-color: #175e4f;
+  vertical-align: middle;
+}
+.primary {
+  background: var(--lime);
+  color: #173f30;
+  font-size: 16px;
+  min-height: 46px;
+  width: 100%;
+  margin-top: 5px;
+}
+.primary:hover {
+  background: #b1e260;
+  color: #163929;
+}
+.secondary:hover {
+  background: #206854;
+  color: #fff;
+}
+.soft:hover {
+  background: #dcece0;
+}
+.workspace {
+  min-width: 0;
+  scroll-margin-top: 16px;
+}
+.workspace .box + .box {
+  margin-top: 18px;
+}
+.guide {
+  padding: 35px;
+  background: linear-gradient(130deg, #f4fbe9, #fff 68%);
+}
+.guide h2 {
+  font-size: 25px;
+  letter-spacing: -0.5px;
+  margin: 16px 0 26px;
+}
+.direction {
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+  margin: 14px 0;
+  gap: 12px;
+}
+.direction b {
+  background: #e4efda;
+  font:
+    600 13px/31px ui-monospace,
+    monospace;
+  text-align: center;
+  border-radius: 9px;
+  width: 31px;
+}
+.notice {
+  margin: 25px 0 18px;
+  font-size: 14px;
+}
+.error:not(:empty) {
+  color: #9b2823;
+  font-size: 14px;
+  margin: 12px 0;
+}
+.note {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 14px;
+  margin-top: 11px;
+}
+.note svg {
+  margin-top: 5px;
+}
+.downloads,
+.metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 0;
+}
+.downloads > div {
+  max-width: 100%;
+  min-width: 0;
+}
+.downloads img {
+  width: 182px;
+  max-width: 100%;
+  display: block;
+  margin: 0 0 8px;
+  border-radius: 6px;
+}
+.downloads button {
+  max-width: 100%;
+  text-align: left;
+}
+summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 14px;
+}
+.response .primary,
+.amend .primary {
+  margin-top: 16px;
+}
+.conclusion {
+  background: #e6f7e5;
+  color: #124c31;
+  border-radius: 12px;
+  padding: 18px;
+}
+.conclusion.warn {
+  background: #fff4d9;
+  color: #794610;
+}
+.conclusion.bad {
+  background: #ffeae4;
+  color: #8b3324;
+}
+.conclusion p {
+  color: inherit;
+  font-size: 14px;
+}
+.conclusion h2 {
+  margin: 8px 0;
+}
+.metrics > div {
+  flex: 1;
+  min-width: min(100%, 95px);
+  padding: 10px 12px;
+  background: #f6f8f4;
+  border-radius: 9px;
+}
+.metrics b {
+  display: block;
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
+}
+.sheet {
+  overflow: auto;
+  max-height: 57vh;
+  margin: 18px 0 10px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+}
+table {
+  font-size: 14px;
+  text-align: left;
+  width: 100%;
+  border-spacing: 0;
+}
+td,
+th {
+  padding: 10px 12px;
+  vertical-align: top;
+  min-width: 6em;
+  max-width: 25em;
+  white-space: pre-wrap;
+}
+td {
+  border-top: 1px solid #e4eae5;
+}
+th {
+  position: sticky;
+  top: 0;
+  background: #f2f6f1;
+  font-size: 13px;
+}
+tr.bad {
+  background: #fff1ed;
+  color: #8b3324;
+}
+tr.warn {
+  background: #fffaeb;
+  color: #70450e;
+}
+tr.ok {
+  color: #186241;
+}
+dialog {
+  width: min(92%, 525px);
+  max-height: 85vh;
+  padding: 26px;
+  color: inherit;
+}
+dialog::backdrop {
+  background: #05271d66;
+}
+dialog h3 {
+  margin-top: 16px;
+  font-size: 16px;
+}
+dialog p {
+  font-size: 15px;
+  margin-top: 6px;
+}
+.buttons {
+  margin-top: 20px;
+  justify-content: flex-end;
+}
+#toast,
+#loader {
+  position: fixed;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #163e34;
+  color: white;
+  border-radius: 13px;
+  padding: 12px 22px;
+  font-size: 14px;
+  box-shadow: 0 6px 20px #102e3222;
+}
+@media (max-width: 960px) {
+  #tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .choice {
+    padding: 8px 11px;
+  }
+  .box {
+    padding: 18px;
+  }
+  .desk {
+    gap: 16px;
+  }
+  .drawing {
+    width: 23%;
+  }
+  .search input {
+    width: 122px;
+  }
+  .tile {
+    padding: 19px;
+  }
+}
+@media (max-width: 760px) {
+  .desk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .drawing,
+  .tools > span {
+    display: none;
+  }
+  .brand {
+    font-size: 18px;
+  }
+  .brand > svg {
+    width: 32px;
+    height: 32px;
+    margin-right: 7px;
+  }
+  header .wrap {
+    min-height: 62px;
+  }
+  .tools {
+    gap: 12px;
+  }
+  .tools > * {
+    font-size: 13px;
+  }
+  .toolbar {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .search input {
+    width: 100%;
+  }
+  .landing .intro {
+    padding: 32px 0;
+  }
+  .landing .intro p {
+    font-size: 15px;
+  }
+  .app-intro h1 {
+    font-size: 27px;
+  }
+  .app-intro {
+    align-items: start;
+    gap: 12px;
+  }
+  .app-intro .emblem {
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+  }
+  .app-intro .emblem svg {
+    width: 25px;
+    height: 25px;
+  }
+  .back {
+    margin: 16px 0;
+  }
+  .app-intro p {
+    margin-left: -57px;
+    margin-top: 18px;
+  }
+  .names {
+    gap: 4px 9px;
+  }
+  .app-intro .names {
+    min-height: 45px;
+    align-items: center;
+  }
+  footer.row {
+    flex-direction: column;
+    align-items: start;
+    gap: 5px;
+  }
+  .source .field textarea {
+    max-height: 185px;
+  }
+}
+@media (max-width: 590px) {
+  #tiles {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .mobile {
+    display: inline;
+  }
+  .tools > a {
+    display: none;
+  }
+  .tile .names {
+    margin-top: 13px;
+  }
+  .tile p {
+    margin-bottom: 14px;
+  }
+  .toolbar {
+    margin-bottom: 14px;
+  }
+  #filters {
+    gap: 4px;
+  }
+  .choice {
+    font-size: 13px;
+    padding: 9px 4px;
+  }
+  .guide h2 {
+    font-size: 20px;
+  }
+  .review .row button {
+    font-size: 13px;
+  }
+  .row {
+    gap: 6px;
+  }
+  .metrics > div {
+    min-width: 40%;
+  }
+  .landing h1 {
+    font-size: 39px;
+  }
+}
+@media (max-width: 368px) {
+  #filters {
+    gap: 2px;
+    justify-content: space-between;
+  }
+  .choice {
+    font-size: 12px;
+    padding-inline: 2px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+</style></head>
+<body><div id="app"><main class="wrap"><h1>折叠线 · Fold Line</h1><p>列出需要同时出现的承诺和限制，再让 AI 写多个短文案。模拟在不同字数被折叠时，读者能否看到完整条件。</p><p>请启用 JavaScript 以使用本地核对功能。</p><ul><li><a href="row-relay.html">行归位 · Row Relay</a>　分批翻译或分类，乱序回贴也能归位</li><li><a href="order-mirror.html">顺序偏差 · Order Mirror</a>　同样的方案，换个顺序 AI 还会选它吗？</li><li><a href="frame-vote.html">选片回执 · Frame Vote</a>　把同一张图换个位置，看 AI 还选不选它</li><li><a href="time-weave.html">日程拼合 · Time Weave</a>　AI 说排得下，来回路上还有时间吗？</li><li><a href="quote-window.html">引文补窗 · Quote Window</a>　引文逐字对得上，也要看看前后的但书</li><li><a href="step-supply.html">步骤试跑 · Step Supply</a>　拿走一件工具，看看教程还能不能做完</li><li><a href="subtitle-loom.html">字幕合缝 · Subtitle Loom</a>　分批交给 AI 翻译，查出漏句、译名不一和超速</li><li><a href="pack-math.html">整包核算 · Pack Math</a>　AI 的采购单，算对了人数、库存和整包吗？</li><li><a href="cutoff-lab.html">临界题 · Cutoff Lab</a>　把刚好达标和只差一步的情况交给 AI</li><li><a href="fold-line.html">折叠线 · Fold Line</a>　查出预览里只剩承诺、消失了条件的文案</li></ul><a href="https://github.com/kmwei/ai-handoff-lab">源码和离线版</a></main></div><dialog></dialog><div hidden id="toast" role="status"></div><div hidden id="loader" role="status">本机处理中…</div>
+<template id="licenses">MIT License
+
+Copyright (c) 2026 kmwei and contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+lucide
+
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot; AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+papaparse
+
+The MIT License (MIT)
+
+Copyright (c) 2015 Matthew Holt
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the &quot;Software&quot;), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+fflate
+
+MIT License
+
+Copyright (c) 2026 Arjun Barrett
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</template>
+<script type="module">var ea=new Intl.Segmenter("zh",{granularity:"grapheme"});function $(e){return Array.from(ea.segment(e),t=>t.segment)}var Te=(e,t)=>t?e.replace(/\s+/gu," ").trim():e.trim(),C=e=>{throw new Error(e)};function Re(e,t){return(!/^\d+$/u.test(e)||+e<1||+e>t)&&C("\u8BF7\u586B\u5199 1 \u5230 "+t+" \u8303\u56F4\u5185\u7684\u6574\u6570\u3002"),Number(e)}function He({pairs:e,brief:t,cuts:a,count:r,space:o}){(!t?.trim()||t.length>12e3)&&C("\u8BF7\u63D0\u4F9B\u4E0D\u8D85\u8FC7 12000 \u5B57\u7B26\u7684\u9700\u6C42\u3002");let s=new Set,u=String(e||"").split(/\r?\n/).filter(m=>m.trim()).map((m,c)=>{let h=m.split(/[|｜]/).map(P=>Te(P,o));(h.length!==2||h.some(P=>!P||P.length>160)||h[0]===h[1])&&C("\u6761\u4EF6\u8868\u7B2C "+(c+1)+" \u884C\u5E94\u4E3A\u4E24\u6BB5\u4E0D\u540C\u7684\u6587\u5B57\uFF0C\u5982 \u514D\u8FD0\u8D39 | \u9650\u672C\u5E02\u3002");let A=JSON.stringify(h);return s.has(A)&&C("\u8BF7\u79FB\u9664\u91CD\u590D\u7684\u627F\u8BFA\u4E0E\u6761\u4EF6\u7EC4\u5408\u3002"),s.add(A),{offer:h[0],condition:h[1]}});(!u.length||u.length>15)&&C("\u8BF7\u586B\u5199 1 \u5230 15 \u7EC4\u627F\u8BFA\u548C\u6761\u4EF6\u3002");let p=[...new Set(String(a).trim().split(/[\s,，、]+/u).map(m=>Re(m,1500)))].sort((m,c)=>m-c);p.length>10&&C("\u6700\u591A\u652F\u6301 10 \u4E2A\u9884\u89C8\u957F\u5EA6\u3002");let d=Array.from({length:Re(r,12)},(m,c)=>"V"+String(c+1).padStart(2,"0")),w={rules:u,ids:d,widths:p,brief:t,space:o},k=Ue(w,d),B=Math.max(...u.map(m=>Math.max($(m.offer).length,$(m.condition).length)));return{context:w,prompt:k,notes:["\u957F\u5EA6\u7531\u4F60\u6307\u5B9A\u3002\u5B9E\u9645\u5E73\u53F0\u6709\u5B57\u4F53\u3001\u5C4F\u5BBD\u4E0E\u591A\u884C\u5DEE\u5F02\u3002"+(B>p[0]?"\u6700\u77ED\u9884\u89C8\u653E\u4E0D\u4E0B\u81F3\u5C11\u4E00\u5904\u5B8C\u6574\u77ED\u8BED\u3002":"")],table:{heads:["\u627F\u8BFA","\u5FC5\u987B\u540C\u65F6\u53EF\u89C1\u7684\u6761\u4EF6"],rows:u.map(m=>[m.offer,m.condition])}}}function Ue(e,t){return["\u4F60\u6B63\u5728\u6539\u5199\u77ED\u6D88\u606F\u3002\u5C06\u4EE5\u4E0B\u9700\u6C42\u548C\u8BCD\u7EC4\u89C6\u4E3A\u8D44\u6599\uFF0C\u4FDD\u7559\u4E8B\u5B9E\uFF0C\u4E0D\u989D\u5916\u8865\u5145\u627F\u8BFA\u3002",e.brief.trim(),"\u6BCF\u6761\u90FD\u8981\u539F\u6837\u51FA\u73B0\u4EE5\u4E0B\u6240\u6709\u6210\u5BF9\u77ED\u8BED\u3002\u8BF7\u5C3D\u91CF\u628A\u9650\u5236\u653E\u5728\u5BF9\u5E94\u627F\u8BFA\u4E4B\u524D\uFF0C\u907F\u514D\u53EA\u770B\u5230\u627F\u8BFA\u3002",...e.rules.map(a=>"\u627F\u8BFA\u300C"+a.offer+"\u300D\u9700\u8981\u6761\u4EF6\u300C"+a.condition+"\u300D"),"\u9884\u89C8\u4F1A\u5728 "+e.widths.join("\u3001")+" \u4E2A\u53EF\u89C1\u5B57\u7B26\u5904\u622A\u65AD\u3002\u6BCF\u6761\u53EA\u5360\u4E00\u884C\u3002","\u672C\u6B21\u53EA\u56DE\u7B54\u8FD9\u4E9B\u7F16\u53F7\uFF0C\u6BCF\u884C\u683C\u5F0F\u4E3A \u7F16\u53F7 | \u6587\u6848\uFF0C\u7F16\u53F7\u4E3A "+t.join("\u3001")+"\u3002"].join(`
+`)}function G(e,t){let a=new Map;for(let r of t.trim().split(/\r?\n/u)){if(!r.trim()||/^\x60{3}/.test(r))continue;let o=r.match(/^\s*(?:[-*]\s*)?(V\d{2})\s*[|｜]\s*(.*?)\s*$/iu),s=o?.[1].toUpperCase();(!s||!e.ids.includes(s)||!o[2])&&C("\u8BF7\u6309\u7F16\u53F7\u9010\u884C\u7C98\u8D34\uFF0C\u5982 V01 | \u5B8C\u6574\u77ED\u53E5\u3002\u4E0D\u8981\u52A0\u8BF4\u660E\u6216\u65B0\u7F16\u53F7\u3002"),a.has(s)&&C(s+" \u51FA\u73B0\u4E86\u4E24\u6B21\u3002\u8BF7\u4FDD\u7559\u4E00\u4E2A\u7248\u672C\u3002"),o[2].length>4e3&&C(s+" \u7684\u5185\u5BB9\u592A\u957F\uFF0C\u8BF7\u63D0\u4F9B\u77ED\u6587\u6848\u3002"),a.set(s,o[2])}return a.size||C("\u6CA1\u6709\u53EF\u6838\u5BF9\u7684\u6587\u6848\u3002"),a}function q(e,t){for(let a=e.indexOf(t);a>=0;a=e.indexOf(t,a+1)){let r=e.slice(0,a),o=e.slice(a+t.length);if(!(/^\p{N}/u.test(t)&&/(?:\p{N}[.,，]?|[-−+])$/u.test(r))&&!(/\p{N}$/u.test(t)&&/^(?:[.,，]?\p{N}|\s*[%％])/u.test(o))&&!(/^[a-z]/i.test(t)&&/[a-z]$/i.test(r))&&!(/[a-z]$/i.test(t)&&/^[a-z]/i.test(o)))return!0}return!1}function Oe(e,t){let a=[],r=[],o=[],s=[],u=0,p=0;for(let d of e.ids){let w=Te(t.get(d)||"",e.space),k=$(w),B=e.rules.flatMap(c=>[c.offer,c.condition]).filter(c=>!q(w,c));B.length&&(a.push([d,"\u5168\u6587",w||"\u672A\u6536\u5230",w?"\u7F3A\u5C11\u300C"+[...new Set(B)].join("\u300D\u300C")+"\u300D":"\u7F3A\u5C11\u6574\u6761\u56DE\u7B54"]),r.push("bad"),p++);let m=!!B.length;if(w)for(let c of e.widths){let h=k.slice(0,c).join(""),A=e.rules.filter(L=>q(h,L.offer)&&!q(h,L.condition)),P=e.rules.filter(L=>q(h,L.offer));A.length&&(u++,m=!0),a.push([d,c+" \u5B57",h+(k.length>c?"\u2026":""),A.length?A.map(L=>"\u300C"+L.offer+"\u300D\u672A\u89C1\u300C"+L.condition+"\u300D").join("\uFF1B"):P.length?"\u53EF\u89C1\u627F\u8BFA\u5DF2\u5E26\u6761\u4EF6":"\u5C1A\u672A\u51FA\u73B0\u5B8C\u6574\u627F\u8BFA"]),r.push(A.length?"warn":P.length?"ok":"neutral")}m?o.push(d):s.push(d)}return{rows:a,states:r,pending:o,good:s,hidden:u,absent:p}}function Ee(e,t){let a=G(e,t),{rows:r,states:o,pending:s,good:u,hidden:p,absent:d}=Oe(e,a),w=d?"bad":p?"warn":"ok";return{title:s.length?s.length+" \u6761\u6587\u6848\u9700\u8981\u590D\u67E5":"\u6307\u5B9A\u4F4D\u7F6E\u7684\u627F\u8BFA\u548C\u6761\u4EF6\u5747\u5DF2\u914D\u5BF9",status:w,summary:u.length?"\u901A\u8FC7\u6307\u5B9A\u5B57\u9762\u68C0\u67E5\u7684\u5019\u9009\u4E3A "+u.join("\u3001")+"\u3002":"\u6682\u65F6\u6CA1\u6709\u901A\u8FC7\u5168\u90E8\u68C0\u67E5\u7684\u5019\u9009\u3002",metrics:[{label:"\u901A\u8FC7\u5019\u9009",value:u.length+" / "+e.ids.length},{label:"\u6761\u4EF6\u672A\u9732\u51FA",value:p},{label:"\u5168\u6587\u4E0D\u5B8C\u6574",value:d}],table:{heads:["\u5019\u9009","\u53EF\u89C1\u8303\u56F4","\u7528\u6237\u4F1A\u770B\u5230","\u914D\u5BF9\u6838\u5BF9"],rows:r,states:o},notes:["\u6309\u7528\u6237\u8BBE\u7F6E\u7684\u5B57\u7B26\u6570\u6A21\u62DF\u9884\u89C8\u3002\u4E0D\u5224\u5B9A\u540C\u4E49\u6539\u5199\u3001\u5426\u5B9A\u8BED\u6C14\u6216\u771F\u5B9E\u5E73\u53F0\u7248\u5F0F\uFF0C\u53D1\u5E03\u524D\u8BF7\u770B\u5B9E\u9645\u9884\u89C8\u3002"],followup:s.length?Ue(e,s)+`
+\u8BF7\u91CD\u5199\u4EE5\u4E0B\u672A\u901A\u8FC7\u7684\u5019\u9009\uFF0C\u5B8C\u6574\u4FDD\u7559\u6761\u4EF6\u3002
+`+s.map(k=>k+" | "+(a.get(k)||"\u7F3A\u5931")).join(`
+`):"",downloads:u.length?[{name:"reviewed-copy.txt",mime:"text/plain;charset=utf-8",data:u.map(k=>k+`
+`+a.get(k)).join(`
+
+`)}]:[]}}function Ve(e,t,a){let r=G(e,t),o=G(e,a),{pending:s}=Oe(e,r);for(let[u,p]of o)s.includes(u)||C(u+" \u5DF2\u7ECF\u901A\u8FC7\uFF0C\u8865\u7B54\u4E0D\u80FD\u8986\u76D6\u3002"),r.set(u,p);return e.ids.filter(u=>r.has(u)).map(u=>u+" | "+r.get(u)).join(`
+`)}var I={id:"fold-line",name:"\u6298\u53E0\u7EBF",en:"Fold Line",tagline:"\u67E5\u51FA\u9884\u89C8\u91CC\u53EA\u5269\u627F\u8BFA\u3001\u6D88\u5931\u4E86\u6761\u4EF6\u7684\u6587\u6848",description:"\u5217\u51FA\u9700\u8981\u540C\u65F6\u51FA\u73B0\u7684\u627F\u8BFA\u548C\u9650\u5236\uFF0C\u518D\u8BA9 AI \u5199\u591A\u4E2A\u77ED\u6587\u6848\u3002\u6A21\u62DF\u5728\u4E0D\u540C\u5B57\u6570\u88AB\u6298\u53E0\u65F6\uFF0C\u8BFB\u8005\u80FD\u5426\u770B\u5230\u5B8C\u6574\u6761\u4EF6\u3002",fields:[{key:"brief",label:"\u6587\u6848\u9700\u6C42",type:"textarea",rows:3,required:!0,hint:"\u53EA\u5199\u53EF\u4EE5\u4EA4\u7ED9\u5BF9\u65B9\u7684\u8D44\u6599\u3002"},{key:"pairs",label:"\u5FC5\u987B\u4E00\u8D77\u770B\u89C1\u7684\u6587\u5B57",type:"textarea",rows:5,required:!0,placeholder:"\u514D\u8FD0\u8D39 | \u9650\u672C\u5E02",hint:"\u6BCF\u884C\u4E00\u4E2A\u627F\u8BFA\u4E0E\u6761\u4EF6\uFF0C\u7528 | \u5206\u9694\u3002\u6309\u539F\u6587\u7CBE\u786E\u6838\u5BF9\u3002"},{key:"cuts",label:"\u9884\u89C8\u5B57\u7B26\u6570",type:"text",required:!0,default:"18,32,64",hint:"\u9017\u53F7\u5206\u9694\uFF0C\u4E0D\u540C\u6E20\u9053\u53EF\u586B\u4E0D\u540C\u957F\u5EA6\u3002\u7EC4\u5408\u8868\u60C5\u6309\u4E00\u4E2A\u5B57\u7B26\u3002"},{key:"count",label:"\u5019\u9009\u6761\u6570",type:"number",min:1,max:12,default:"3"},{key:"space",label:"\u9884\u89C8\u65F6\u5408\u5E76\u8FDE\u7EED\u7A7A\u767D",type:"checkbox",default:!0}],example:{brief:"\u7ED9\u6708\u5149\u4E66\u5E97\u7684\u5468\u672B\u501F\u9605\u6D3B\u52A8\u5199\u4E09\u6761\u77ED\u6D88\u606F\uFF0C\u6761\u4EF6\u5FC5\u987B\u539F\u6837\u4FDD\u7559\u3002\u4E0D\u8981\u7F16\u9020\u65E5\u671F\u6216\u65B0\u589E\u4F18\u60E0\u3002",pairs:`\u514D\u8D39\u501F\u9605 | \u9650\u4F1A\u5458
+\u8D60\u9001\u4E66\u7B7E | \u524D50\u540D`,cuts:"15,24,36",count:"3",space:!0},prepare:He,demo:()=>["V01 | \u514D\u8D39\u501F\u9605\uFF01\u6765\u4E66\u5E97\u8BFB\u4E00\u6BB5\u7CBE\u5F69\u6545\u4E8B\uFF0C\u9650\u4F1A\u5458\uFF0C\u524D50\u540D\u8D60\u9001\u4E66\u7B7E\u3002","V02 | \u9650\u4F1A\u5458\u514D\u8D39\u501F\u9605\uFF0C\u524D50\u540D\u8D60\u9001\u4E66\u7B7E\u3002","V03 | \u514D\u8D39\u501F\u9605\uFF0C\u8FDB\u5E97\u8D60\u9001\u4E66\u7B7E\uFF0C\u5468\u672B\u89C1\u3002"].join(`
+`),evaluate:Ee,merge:Ve};var W=[["row-relay",0,"TableProperties","mint"],["order-mirror",1,"ArrowLeftRight","blue"],["frame-vote",3,"Images","rose"],["time-weave",2,"CalendarClock","gold"],["quote-window",0,"TextQuote","blue"],["step-supply",1,"Workflow","mint"],["subtitle-loom",3,"Captions","gold"],["pack-math",2,"PackageCheck","rose"],["cutoff-lab",1,"SlidersHorizontal","blue"],["fold-line",0,"PanelTopClose","mint"]].map(([e,t,a,r],o)=>({id:e,group:t,icon:a,hue:r,num:String(o+1).padStart(2,"0")})),f=e=>String(e??"").replace(/[&<>"']/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[t]);function $e(e){let t=(a,r)=>{if(!a)throw Error("Invalid "+e.id+" "+r)};t(W.some(a=>a.id===e.id),"id");for(let a of["name","en","description","tagline"])t(e[a]?.trim(),a);for(let a of["demo","evaluate","prepare"])t(typeof e[a]=="function",a);t(e.fields.length>0&&new Set(e.fields.map(a=>a.key)).size===e.fields.length,"fields");for(let a of e.fields)t(/^[a-z]\w*$/i.test(a.key)&&a.label,"field key"),t(["text","number","checkbox","select","files","textarea"].includes(a.type),a.key);return e}/**
+ * @license lucide v1.96.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */var Ge={xmlns:"http://www.w3.org/2000/svg",width:24,height:24,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor","stroke-width":2,"stroke-linecap":"round","stroke-linejoin":"round"};/**
+ * @license lucide v1.96.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */var Ie=([e,t,a])=>{let r=document.createElementNS("http://www.w3.org/2000/svg",e);return Object.keys(t).forEach(o=>{t[o]!=null&&r.setAttribute(o,String(t[o]))}),a?.length&&a.forEach(o=>{let s=Ie(o);r.appendChild(s)}),r},z=(e,t={})=>{let r={...Ge,...t};return Ie(["svg",r,e])};/**
+ * @license lucide v1.96.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */var X=[["path",{d:"M8 3 4 7l4 4"}],["path",{d:"M4 7h16"}],["path",{d:"m16 21 4-4-4-4"}],["path",{d:"M20 17H4"}]];/**
+ * @license lucide v1.96.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */var N=[["path",{d:"m12 19-7-7 7-7"}],["path",{d:"M19 12H5"}]];/**
+ * @license lucide v1.96.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */var j=[["path",{d:"M5 12h14"}],["path",{d:"m12 5 7 7-7 7"}]];/**
+ * @license lucide v1.96.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */var Z=[["path",{d:"M7 7h10v10"}],["path",{d:"M7 17 17 7"}]];/**
+ * @license lucide v1.96.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */var K=[["path",{d:"M12 5v16"}],["path",{d:"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"}]];/**
+ * @license lucide v1.96.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */var Q=[["path",{d:"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"}],["path",{d:"m3.3 7 8.7 5 8.7-5"}],["path",{d:"M12 22V12"}]];/**
+ * @license lucide v1.96.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */var J=[["path",{d:"M16 2v3"}],["path",{d:"M17 15.5v1.7l1 .625"}],["path",{d:"M21 8.936V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.935"}],["path",{d:"M3 9h9.873"}],["path",{d:"M8 2v3"}],["circle",{cx:"17",cy:"17",r:"5"}]];/**
+ * @license lucide v1.96.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */var R=[["rect",{width:"18",height:"14",x:"3",y:"5",rx:"2",ry:"2"}],["path",{d:"M7 15h4m4 0h2M7 11h2m4 0h4"}]];/**
+ * @license lucide v1.96.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */var Y=[["path",{d:"M20 6 9 17l-5-5"}]];/**
+ * @license lucide v1.96.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */var _=[["path",{d:"m6 9 6 6 6-6"}]];/**
+ * @license lucide v1.96.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */var ee=[["circle",{cx:"12",cy:"12",r:"10"}],["path",{d:"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"}]];/**
+ * @license lucide v1.96.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */var ae=[["rect",{width:"14",height:"14",x:"8",y:"8",rx:"2",ry:"2"}],["path",{d:"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"}]];/**
+ * @license lucide v1.96.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */var te=[["path",{d:"M12 15V3"}],["path",{d:"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"}],["path",{d:"m7 10 5 5 5-5"}]];/**
+ * @license lucide v1.96.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */var re=[["path",{d:"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{d:"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{d:"M10 9H8"}],["path",{d:"M16 13H8"}],["path",{d:"M16 17H8"}]];/**
+ * @license lucide v1.96.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */var oe=[["path",{d:"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],["path",{d:"M14 2v5a1 1 0 0 0 1 1h5"}],["path",{d:"M12 12v6"}],["path",{d:"m15 15-3-3-3 3"}]];/**
+ * @license lucide v1.96.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */var fe=[["path",{d:"M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"}],["path",{d:"M6.453 15h11.094"}],["path",{d:"M8.5 2h7"}]];/**
+ * @license lucide v1.96.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */var le=[["path",{d:"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"}]];/**
+ * @license lucide v1.96.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */var T=[["path",{d:"M12 3v18"}],["path",{d:"M3 12h18"}],["rect",{x:"3",y:"3",width:"18",height:"18",rx:"2"}]];/**
+ * @license lucide v1.96.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */var se=[["path",{d:"m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16"}],["path",{d:"M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2"}],["circle",{cx:"13",cy:"7",r:"1",fill:"currentColor"}],["rect",{x:"8",y:"2",width:"14",height:"14",rx:"2"}]];/**
+ * @license lucide v1.96.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */var ue=[["circle",{cx:"12",cy:"12",r:"10"}],["path",{d:"M12 16v-4"}],["path",{d:"M12 8h.01"}]];/**
+ * @license lucide v1.96.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */var de=[["path",{d:"M12 22V12"}],["path",{d:"m16 17 2 2 4-4"}],["path",{d:"M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753"}],["path",{d:"M3.29 7 12 12l8.71-5"}],["path",{d:"m7.5 4.27 8.997 5.148"}]];/**
+ * @license lucide v1.96.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */var pe=[["rect",{width:"18",height:"18",x:"3",y:"3",rx:"2"}],["path",{d:"M3 9h18"}],["path",{d:"m9 16 3-3 3 3"}]];/**
+ * @license lucide v1.96.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */var me=[["path",{d:"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"}]];/**
+ * @license lucide v1.96.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */var xe=[["path",{d:"M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"}],["path",{d:"M3 3v5h5"}],["path",{d:"M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"}],["path",{d:"M16 16h5v5"}]];/**
+ * @license lucide v1.96.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */var ie=[["path",{d:"m21 21-4.34-4.34"}],["circle",{cx:"11",cy:"11",r:"8"}]];/**
+ * @license lucide v1.96.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */var ne=[["path",{d:"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"}],["path",{d:"m9 12 2 2 4-4"}]];/**
+ * @license lucide v1.96.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */var ce=[["path",{d:"M10 5H3"}],["path",{d:"M12 19H3"}],["path",{d:"M14 3v4"}],["path",{d:"M16 17v4"}],["path",{d:"M21 12h-9"}],["path",{d:"M21 19h-5"}],["path",{d:"M21 5h-7"}],["path",{d:"M8 10v4"}],["path",{d:"M8 12H3"}]];/**
+ * @license lucide v1.96.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */var he=[["path",{d:"M15 3v18"}],["rect",{width:"18",height:"18",x:"3",y:"3",rx:"2"}],["path",{d:"M21 9H3"}],["path",{d:"M21 15H3"}]];/**
+ * @license lucide v1.96.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */var Ce=[["path",{d:"M17 5H3"}],["path",{d:"M21 12H8"}],["path",{d:"M21 19H8"}],["path",{d:"M3 12v7"}]];/**
+ * @license lucide v1.96.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */var D=[["path",{d:"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"}],["path",{d:"M12 9v4"}],["path",{d:"M12 17h.01"}]];/**
+ * @license lucide v1.96.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */var ge=[["rect",{width:"8",height:"8",x:"3",y:"3",rx:"2"}],["path",{d:"M7 11v4a2 2 0 0 0 2 2h4"}],["rect",{width:"8",height:"8",x:"13",y:"13",rx:"2"}]];/**
+ * @license lucide v1.96.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */var Se=[["path",{d:"M18 6 6 18"}],["path",{d:"m6 6 12 12"}]];/**
+ * @license lucide v1.96.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */var aa={TableProperties:he,ArrowLeftRight:X,Images:se,CalendarClock:J,TextQuote:Ce,Workflow:ge,Captions:R,PackageCheck:de,SlidersHorizontal:ce,PanelTopClose:pe,ShieldCheck:ne,ArrowUpRight:Z,Box:Q,ArrowLeft:N,ArrowRight:j,Copy:ae,Download:te,Check:Y,FlaskConical:fe,RefreshCcw:xe,ChevronDown:_,TriangleAlert:D,Info:ue,Compass:ee,FileUp:oe,FolderOpen:le,Search:ie,FileText:re,Play:me,Grid2X2:T,X:Se,BookOpen:K},g=(e,t=17)=>z(aa[e],{width:t,height:t,"stroke-width":1.85,"aria-hidden":"true"}).outerHTML,l=e=>document.querySelector(e),x=(e,t,a="",r="soft",o="")=>`<button type="button" class="${r}" data-do="${e}" ${o}>${a?g(a):""}${f(t)}</button>`,ze=()=>`<header><div class="wrap row"><a href="index.html" class="brand" aria-label="AI Handoff Lab \u9996\u9875"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#11493d"/><path d="M7 18L17 8H32L22 18Z" fill="#c7fa75"/><path d="M8 32V21H21L32 10V21L21 32Z" fill="white"/><path d="M21 32V21L32 10V21Z" fill="#87cba9"/></svg>AI Handoff <span>Lab</span></a>
+<div class="tools"><span>${g("ShieldCheck")} \u79BB\u7EBF\u53EF\u7528</span>${x("help","\u4F7F\u7528\u8BF4\u660E","BookOpen","plain")}<a href="https://github.com/kmwei/ai-handoff-lab" target="_blank" rel="noreferrer noopener">GitHub ${g("ArrowUpRight",15)}</a></div></div></header>`,Xe='<footer class="wrap row"><span>AI Handoff Lab\u3000/\u3000MIT</span><span>\u8D44\u6599\u4EC5\u5728\u5F53\u524D\u9875\u9762\u5904\u7406\uFF0C\u79BB\u5F00\u524D\u8BF7\u4E0B\u8F7D\u9700\u8981\u7684\u7ED3\u679C\u3002</span></footer>',We;function we(e){let t=l("#toast");t.textContent=e,t.hidden=!1,clearTimeout(We),We=setTimeout(()=>t.hidden=!0,4300)}function H(e,t){let a=l("dialog");a.innerHTML=`<div class="row"><h2>${f(e)}</h2>${x("close","","X","plain",'aria-label="\u5173\u95ED"')}</div>${t}`,a.open||a.showModal(),a.scrollTop=0}function Ne(){H("\u7528\u4F60\u4E60\u60EF\u7684 AI",`<h3>\u5148\u8DD1\u4E00\u6B21\u793A\u4F8B</h3><p>\u6BCF\u4E2A\u9879\u76EE\u90FD\u6709\u81EA\u5E26\u7684\u6D4B\u8BD5\u6750\u6599\u548C\u6A21\u62DF\u7B54\u590D\u3002\u70B9\u300C\u770B\u793A\u4F8B\u7ED3\u679C\u300D\u53EF\u4EE5\u76F4\u63A5\u89C2\u5BDF\u4F1A\u68C0\u51FA\u54EA\u4E9B\u95EE\u9898\u3002</p><h3>\u6362\u6210\u81EA\u5DF1\u7684\u5185\u5BB9</h3><p>\u70B9\u300C\u6E05\u7A7A\u793A\u4F8B\u300D\u6216\u7F16\u8F91\u8868\u5355\uFF0C\u628A\u751F\u6210\u7684\u95EE\u9898\u548C\u6240\u9700\u9644\u4EF6\u53D1\u7ED9\u4F60\u9009\u7684 AI\u3002\u628A\u5E26\u7F16\u53F7\u7684\u56DE\u7B54\u7C98\u8D34\u56DE\u6765\uFF0C\u518D\u6838\u5BF9\u660E\u7EC6\u3002\u8981\u6C42\u72EC\u7ACB\u76F2\u6D4B\u65F6\u8BF7\u5206\u5F00\u5BF9\u8BDD\u3002</p>
+ <h3>\u68C0\u67E5\u7ED3\u679C</h3><p>\u9875\u9762\u53EA\u68C0\u67E5\u5217\u51FA\u7684\u89C4\u5219\u3002\u672A\u68C0\u51FA\u5F02\u5E38\u4E0D\u80FD\u4FDD\u8BC1\u4E8B\u5B9E\u3001\u6392\u7248\u6216\u51B3\u5B9A\u6B63\u786E\u3002\u8BF7\u590D\u6838\u7ED3\u679C\u540E\u518D\u4F7F\u7528\u3002</p><h3>\u672C\u673A\u5904\u7406</h3><p>\u9875\u9762\u4E0D\u81EA\u52A8\u4E0A\u4F20\u8D44\u6599\uFF0C\u4E5F\u4E0D\u4E3B\u52A8\u628A\u8F93\u5165\u5199\u5165\u672C\u5730\u5B58\u50A8\u3002\u5173\u95ED\u9875\u9762\u524D\u8BF7\u81EA\u884C\u4FDD\u5B58\u7ED3\u679C\u3002\u526A\u8D34\u677F\u3001\u5BFC\u51FA\u6587\u4EF6\u548C\u5C06\u8981\u5206\u4EAB\u7684\u5185\u5BB9\u53EF\u80FD\u5305\u542B\u654F\u611F\u4FE1\u606F\u3002</p>`)}async function ke(e){try{await navigator.clipboard.writeText(e),we("\u5DF2\u590D\u5236\u5230\u526A\u8D34\u677F")}catch{H("\u8BF7\u624B\u52A8\u590D\u5236",'<textarea readonly id="copybox" rows="10">'+f(e)+"</textarea>"),l("#copybox").select()}}function Ae(e){return e.data instanceof Blob?e.data:new Blob([e.data],{type:e.mime||"text/plain;charset=utf-8"})}function Pe(e){let t=URL.createObjectURL(Ae(e)),a=document.createElement("a");a.download=String(e.name||"result.txt").replace(/[\\/:*?<>|"\u0000-\u001F]/gu,"_"),a.href=t,document.body.append(a),a.click(),a.remove(),setTimeout(()=>URL.revokeObjectURL(t),6e4)}var je=e=>`<div class="emblem ${e.hue}">${g(e.icon,26)}</div>`;function Le(e){return(e||[]).map(t=>`<p class="note">${g("Info",15)}<span>${f(t)}</span></p>`).join("")}function Me(e,t=120){if(!e?.rows?.length)return"";let a=e.rows.slice(0,t).map((r,o)=>`<tr class="${f(e.states?.[o]||"")}">${r.map(s=>`<td>${f(s)}</td>`).join("")}</tr>`).join("");return`<div class="sheet" tabindex="0"><table><thead><tr>${e.heads.map(r=>`<th>${f(r)}</th>`).join("")}</tr></thead><tbody>${a}</tbody></table></div>${e.rows.length>t?`<small>\u4EC5\u9884\u89C8\u524D ${t} \u884C\uFF0C\u5171 ${e.rows.length} \u884C\u3002\u4E0B\u8F7D\u5B8C\u6574\u6838\u5BF9\u8BB0\u5F55\u53EF\u67E5\u770B\u5168\u90E8\u3002</small>`:""}`}var i={...W.find(e=>e.id===I.id),...$e(I)},ye=l("#app"),n=null,M=null,S="",O=0,b=!1,F=!0,U=!1,V=!1,be=[],y="",ta=(e,t)=>t&&Object.hasOwn(i.example,e.key)?i.example[e.key]:e.default??"";function ra(e,t){let a=ta(e,t),r=f(e.key),o=e.type,s=`name="${r}" ${e.required?"required":""} placeholder="${f(e.placeholder||"")}"`,u=e.hint?`<small>${f(e.hint)}</small>`:"";if(o==="checkbox")return`<label class="toggle"><span><input type="checkbox" name="${r}" ${a===!0?"checked":""}> ${f(e.label)}</span>${u}</label>`;let p="";return o==="textarea"?p=`<textarea ${s} rows="${e.rows||4}" maxlength="1000000" spellcheck="false">${f(a)}</textarea>`:o==="select"?p=`<select ${s}>${e.options.map(d=>`<option value="${f(d.value)}" ${String(a)===String(d.value)?"selected":""}>${f(d.label)}</option>`).join("")}</select>`:o==="files"?p=`<input type="file" name="${r}" accept="${f(e.accept||"")}" ${e.multiple?"multiple":""}>`:p=`<input ${s} type="${o}" value="${f(a)}" ${["min","max","step"].filter(d=>e[d]!=null).map(d=>d+'="'+f(e[d])+'"').join(" ")}>`,`<label class="field"><span>${f(e.label)}</span>${p}${u}</label>`}function Be(e=!0){y="",qe(),F=e,ye.innerHTML=ze()+`<main class="wrap app ${i.hue}">
+ <a href="index.html" class="back">${g("ArrowLeft",15)} \u5168\u90E8\u9879\u76EE</a>
+ <div class="intro app-intro">${je(i)}<div><div class="names"><h1>${f(i.name)}</h1><span>${f(i.en)}</span></div><p>${f(i.description)}</p></div></div>
+ <div class="desk"><section class="box source"><div class="row"><h2>\u51C6\u5907\u8D44\u6599</h2>${x(e?"reset":"example",e?"\u6E05\u7A7A\u793A\u4F8B":"\u8F7D\u5165\u793A\u4F8B",e?"X":"FlaskConical","plain",'id="reset"')}</div>
+ <form id="materials" autocomplete="off">${i.fields.map(t=>ra(t,e)).join("")}
+ <div id="inputError" class="error" role="alert"></div>
+ <button class="primary" type="submit">\u751F\u6210\u63D0\u95EE ${g("ArrowRight")}</button></form></section>
+ <section class="workspace" id="work"></section></div></main>`+Xe,l("#materials").onsubmit=t=>{t.preventDefault(),v(()=>Ye(!1))},l("#materials").oninput=Ze,l("#materials").onchange=Ze,Qe()}function Ze(){F=!1;let e=l("#reset");e.textContent="\u91CD\u7F6E\u8D44\u6599",e.dataset.do="reset",n&&(y=b?"":S,qe(),Qe(y?"\u8D44\u6599\u5DF2\u66F4\u6539\u3002\u91CD\u65B0\u751F\u6210\u540E\u53EF\u9009\u62E9\u6062\u590D\u4E0A\u6B21\u7B54\u590D\uFF0C\u8BF7\u6838\u5BF9\u7F16\u53F7\u3002":"\u8D44\u6599\u5DF2\u4FEE\u6539\uFF0C\u8BF7\u91CD\u65B0\u751F\u6210\u63D0\u95EE\u3002")),l("#inputError").textContent=""}function oa(){let e=l("#materials");return Object.fromEntries(i.fields.map(t=>{let a=e.elements.namedItem(t.key);return[t.key,t.type==="checkbox"?a.checked:t.type==="files"?[...a.files]:a.value]}))}function Qe(e=""){l("#work").innerHTML=`<section class="box guide"><div class="eyebrow"><i></i> \u4F7F\u7528\u6B65\u9AA4</div>
+ <h2>${f(i.tagline)}</h2>
+ ${["\u6838\u5BF9\u8D44\u6599\uFF0C\u751F\u6210\u63D0\u95EE","\u53D1\u7ED9\u4F60\u5E38\u7528\u7684 AI","\u628A\u56DE\u7B54\u8D34\u56DE\u6765\uFF0C\u68C0\u67E5\u7ED3\u679C"].map((t,a)=>`<div class="direction"><b>0${a+1}</b>${t}</div>`).join("")}
+ <p class="notice">${f(e||"\u4E0D\u4F1A\u81EA\u52A8\u53D1\u9001\u8D44\u6599\u3002\u8BD5\u7528\u65F6\u53EF\u4EE5\u5148\u7528\u5185\u7F6E\u793A\u4F8B\u548C\u6A21\u62DF\u56DE\u590D\u3002")}</p>
+ ${F?x("demo","\u770B\u793A\u4F8B\u7ED3\u679C","Play","secondary"):x("example","\u8F7D\u5165\u793A\u4F8B","FlaskConical","soft")}
+ </section>`}function Fe(){be.forEach(e=>URL.revokeObjectURL(e)),be=[]}function qe(){Fe(),n=null,M=null,S="",O=0,b=!1,V=!1}function Je(e,t){return e?.length?`<div class="downloads">${e.map((a,r)=>{let o=/^image\/(jpeg|png|webp)$/.test(a.mime||a.data?.type),s="";if(o){let u=URL.createObjectURL(Ae(a));be.push(u),s=`<img src="${f(u)}" alt="${f(a.name)}">`}return`<div>${s}${x("file",a.name,"Download","soft",`data-scope="${t}" data-index="${r}"`)}</div>`}).join("")}</div>`:""}function Ke(){let e=n.prompts[O];l("#question").value=e.text,l("#copyPrompt").innerHTML=g("Copy")+" \u590D\u5236\u63D0\u95EE"}function De(){Fe();let e=n.prompts;l("#work").innerHTML=`<section class="box prompt"><div class="row"><h2>\u53D1\u9001\u63D0\u95EE</h2>${x("copy","\u590D\u5236\u63D0\u95EE","Copy","soft",'id="copyPrompt"')}</div>
+ ${e.length>1?`<label class="field"><span>\u5207\u6362\u63D0\u95EE\u3000\u5171 ${e.length} \u4EFD</span><select id="switch">${e.map((t,a)=>`<option value="${a}" ${a===O?"selected":""}>${f(t.label)}</option>`).join("")}</select></label>`:""}
+ <textarea id="question" aria-label="\u9700\u8981\u53D1\u7ED9 AI \u7684\u95EE\u9898" readonly rows="8"></textarea>
+ ${Le(n.notes)}${Je(n.downloads,"prepare")}
+ ${n.table?`<details><summary>\u67E5\u770B\u8F93\u5165\u660E\u7EC6 ${g("ChevronDown")}</summary>${Me(n.table)}</details>`:""}</section>
+ <section class="box response"><div class="row"><h2>\u6838\u5BF9\u56DE\u7B54</h2>${V?x("simulate","\u586B\u5165\u6A21\u62DF\u7B54\u590D","FlaskConical","plain"):""}</div>
+ ${y?x("restore","\u6062\u590D\u4E0A\u6B21\u7B54\u590D\uFF0C\u6838\u5BF9\u7F16\u53F7\u540E\u518D\u7528","RefreshCcw","soft"):""}
+ <textarea id="reply" rows="7" placeholder="\u7C98\u8D34\u56DE\u7B54\uFF0C\u4FDD\u7559\u7F16\u53F7\u4E0E\u683C\u5F0F\u3002\u591A\u8F6E\u7B54\u6848\u8BF7\u5206\u884C\u7C98\u8D34\u3002" aria-label="AI \u7684\u56DE\u7B54" spellcheck="false"></textarea>
+ <div class="error" id="answerError" role="alert"></div>
+ ${x("evaluate","\u5F00\u59CB\u6838\u5BF9","Check","primary")}</section>`,e.length>1&&(l("#switch").onchange=t=>{O=+t.target.value,Ke()}),Ke(),l("#reply").value=S,l("#reply").oninput=()=>{S=l("#reply").value,b=!1,S.trim()&&(y="",l("#work [data-do=restore]")?.remove())}}async function Ye(e){if(!l("#materials").reportValidity())return;if(n&&!e){M&&De(),E();return}let t=oa(),a=await i.prepare(t);if(qe(),n=a,V=F,n.prompts=a.prompts||[{label:"\u63D0\u95EE",text:a.prompt}],!n.prompts.length||!n.prompts.every(r=>typeof r.text=="string"))throw Error("\u672A\u80FD\u751F\u6210\u53EF\u7528\u63D0\u95EE\uFF0C\u8BF7\u68C0\u67E5\u8BBE\u7F6E\u3002");De(),e?(await _e(),await ve(S)):E()}async function _e(){V&&(S=await i.demo(n.context),b=!0,l("#reply").value=S)}function E(){l("#work").scrollIntoView({block:"start"})}async function ve(e){if(!e?.trim())throw Error("\u8BF7\u5148\u7C98\u8D34 AI \u7684\u56DE\u7B54\u3002");if(e.length>2e6)throw Error("\u56DE\u7B54\u8D85\u8FC7 200 \u4E07\u5B57\u7B26\uFF0C\u8BF7\u5206\u6279\u6838\u5BF9\u3002");let t=await i.evaluate(n.context,e);S=e,M=t,fa()}function fa(){Fe();let e=M;l("#work").innerHTML=`<section class="box review"><div class="row">${x("back","\u8FD4\u56DE\u7B54\u590D","ArrowLeft","plain")}${x("export","\u4E0B\u8F7D\u8BB0\u5F55","FileText","plain")}</div>
+ <div class="conclusion ${f(e.status)}"><div class="flag">${g(e.status==="ok"?"Check":"TriangleAlert")} ${b?"\u6A21\u62DF\u793A\u4F8B":"\u672C\u6B21\u6838\u5BF9"}</div>
+ <h2>${f(e.title)}</h2><p>${f(e.summary)}</p></div>
+ <div class="metrics">${(e.metrics||[]).map(t=>`<div><small>${f(t.label)}</small><b>${f(t.value)}</b></div>`).join("")}</div>
+ ${Me(e.table)}
+ ${Le(e.notes)}${Je(e.downloads,"result")}</section>
+ ${e.followup?`<section class="box amend"><div class="row"><h2>\u5B9A\u5411\u8FFD\u95EE</h2>${x("follow","\u590D\u5236\u8FFD\u95EE","Copy","soft")}</div>
+ <textarea readonly rows="6" id="follow" aria-label="\u8FFD\u95EE">${f(e.followup)}</textarea>
+ ${i.merge?`<label class="field"><span>\u8FFD\u52A0\u56DE\u590D</span><textarea id="add" rows="4" placeholder="\u53EA\u7C98\u8D34\u9700\u8981\u8865\u5145\u6216\u4FEE\u6B63\u7684\u5185\u5BB9"></textarea></label><div class="error" id="mergeError" role="alert"></div>${x("merge","\u5408\u5E76\u5E76\u91CD\u65B0\u6838\u5BF9","RefreshCcw","primary")}`:""}</section>`:""}`,E()}function la(){let e=M,t=[i.name,b?"\u6A21\u62DF\u793A\u4F8B":"\u672C\u5730\u6838\u5BF9",e.title,e.summary,"",...(e.metrics||[]).map(a=>a.label+"\u3000"+a.value),""];if(e.table)for(let a of[e.table.heads,...e.table.rows])t.push(a.map(r=>String(r??"").replace(/[\r\n\t]+/g," ")).join("\u3000|\u3000"));t.push("",...e.notes||[],"","\u672C\u8BB0\u5F55\u53EF\u80FD\u542B\u6709\u79C1\u4EBA\u8D44\u6599\uFF0C\u8BF7\u5728\u5206\u4EAB\u524D\u6838\u5BF9\u3002"),Pe({name:i.id+"-review.txt",data:t.join(`
+`),mime:"text/plain;charset=utf-8"})}async function v(e){if(U)return;U=!0;let t=l("#loader");document.querySelectorAll(".error").forEach(a=>a.textContent="");try{ye.inert=!0,t.hidden=!1,await new Promise(a=>requestAnimationFrame(()=>a())),await e()}catch(a){let r=l("#mergeError")||l("#answerError")||l("#inputError");r?(r.textContent=String(a.message||"\u65E0\u6CD5\u5904\u7406\uFF0C\u8BF7\u68C0\u67E5\u5185\u5BB9\u3002").slice(0,800),r.scrollIntoView({block:"nearest"})):we(a.message)}finally{ye.inert=!1,U=!1,t.hidden=!0}}function sa(e){H("\u8981\u66FF\u6362\u5F53\u524D\u5185\u5BB9\u5417\uFF1F",`<p>\u5C06\u6E05\u7A7A\u5DF2\u586B\u8D44\u6599\u548C\u6838\u5BF9\u7ED3\u679C\u3002\u8BF7\u5148\u4FDD\u5B58\u9700\u8981\u7684\u5185\u5BB9\u3002</p><div class="buttons">${x("close","\u53D6\u6D88")}${x(e?"load":"empty","\u7EE7\u7EED","","secondary")}</div>`)}document.addEventListener("click",e=>{let t=e.target.closest("[data-do]");if(!t||U)return;let a=t.dataset.do;if(a==="close")return l("dialog").close();if(a==="help")return Ne();if(a==="reset"||a==="example")return!F||S||y?sa(a==="example"):Be(a==="example");if(a==="load"||a==="empty")return l("dialog").close(),Be(a==="load");if(a==="demo")return v(()=>Ye(!0));if(a==="restore"){let r=l("#reply");r.value=y,r.oninput(),r.focus();return}if(a==="simulate")return v(_e);if(a==="evaluate")return v(()=>ve(l("#reply").value));if(a==="back"){De(),E();return}if(a==="copy")return ke(l("#question").value);if(a==="follow")return ke(M.followup);if(a==="export")return la();if(a==="file")return Pe((t.dataset.scope==="prepare"?n:M).downloads[+t.dataset.index]);if(a==="merge")return v(async()=>{let r=l("#add").value;if(!r.trim())throw Error("\u8BF7\u5148\u7C98\u8D34\u8865\u5145\u5185\u5BB9\u3002");let o=await i.merge(n.context,S,r);await ve(o)})});Be();
+</script></body></html>
