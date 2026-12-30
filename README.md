@@ -2,9 +2,19 @@
 
 把资料交给 AI，又拿回一份很像正确答案的结果，怎么快速找到遗漏和算错的地方？这里收录了 **10 个可以离线使用的核对工具**。每个工具都能生成问题、检查回答、标出具体问题，并导出核对记录。
 
-**[下载离线版 ZIP](https://github.com/kmwei/ai-handoff-lab/releases/download/v1.0.0/AI-Handoff-Lab.zip)** · [全部发行文件](https://github.com/kmwei/ai-handoff-lab/releases) · [MIT 许可](LICENSE)
+**[在线使用 · Try all 10 tools](https://kmwei.github.io/ai-handoff-lab/)** · **[下载离线版 ZIP](https://github.com/kmwei/ai-handoff-lab/releases/download/v1.0.0/AI-Handoff-Lab.zip)** · [全部发行文件](https://github.com/kmwei/ai-handoff-lab/releases) · [MIT 许可](LICENSE)
 
 Ten offline tools for reviewing answers from your preferred AI. Extract the ZIP and open `index.html`. Each tool also works as a single HTML file. The interface is in Chinese. No account or API key is required.
+
+## 先试一个例子
+
+打开下面的任一工具，点「看示例结果」。内置样例已经准备好，无需上传文件或登录。
+
+| 你想查什么 | 试用入口 |
+| --- | --- |
+| 取蛋糕和接朋友之间，漏算了几分钟路程？ | [日程拼合 · Schedule check](https://kmwei.github.io/ai-handoff-lab/time-weave.html) |
+| 把分批翻译的答案乱序贴回来，哪一行漏了？ | [行归位 · CSV reconciliation](https://kmwei.github.io/ai-handoff-lab/row-relay.html) |
+| 引文一字没错，是否省略了后面的限制？ | [引文补窗 · Quote context](https://kmwei.github.io/ai-handoff-lab/quote-window.html) |
 
 ## 第一次使用
 
@@ -68,6 +78,8 @@ python -B tools/browser_check.py
 - [回读 Readback](projects/readback)　抽查聊天 AI 能否读到所给材料，核对是否沿用旧版本。支持 PDF 文字和图片校验码。[下载独立网页](https://github.com/kmwei/ai-handoff-lab/releases/download/v1.0.0/Readback.html)
 - [EditProof](projects/editproof)　在 Windows 剪映中验证改字幕、保存、重开和再次导出。公开源码不含用户工程和现场证据。[下载源码包](https://github.com/kmwei/ai-handoff-lab/releases/download/v1.0.0/EditProof-source.zip)
 - [Lattice](projects/lattice)　JavaScript 和 TypeScript 依赖地图与变更影响分析。已停止开发，仅保留现有源码供参考。
+
+在 Windows 上用 Codex 同时跑多个项目？同一作者的 [ThreadGlance](https://kmwei.github.io/threadglance/) 可以从置顶浮窗切换聊天、查看运行状态。
 
 ## 许可和依赖
 
